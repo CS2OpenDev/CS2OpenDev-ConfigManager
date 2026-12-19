@@ -44,11 +44,11 @@ jobs:
             asset: acb-linux-x64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0          # Nerdbank.GitVersioning needs full history
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
 
@@ -107,7 +107,7 @@ jobs:
         shell: bash
         run: bash .github/scripts/acb-smoke.sh "dist/${{ matrix.asset }}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.asset }}
           path: dist/${{ matrix.asset }}
@@ -123,7 +123,7 @@ jobs:
       id-token: write       # attest-build-provenance signs through Sigstore with this job's OIDC identity
       attestations: write   # and stores the attestations on the repository
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: acb-*
           merge-multiple: true
