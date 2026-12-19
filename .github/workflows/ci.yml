@@ -27,11 +27,11 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0          # Nerdbank.GitVersioning needs full history
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
 
@@ -88,7 +88,7 @@ jobs:
           bash .github/scripts/acb-smoke.sh "artifacts/publish/CS2OpenDev.ConfigManager.Cli/release_$rid/$exe"
 
       - name: Keep the published acb for the system tests
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: acb-${{ runner.os == 'Windows' && 'win-x64' || 'linux-x64' }}
           path: artifacts/publish/CS2OpenDev.ConfigManager.Cli/release_${{ runner.os == 'Windows' && 'win-x64' || 'linux-x64' }}/${{ runner.os == 'Windows' && 'acb.exe' || 'acb' }}
@@ -100,8 +100,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           name: acb-linux-x64
           path: context
@@ -118,8 +118,8 @@ jobs:
     needs: build
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           name: acb-win-x64
           path: context
@@ -142,8 +142,8 @@ jobs:
     env:
       ACB_DISPOSABLE_MACHINE: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
         with:
           name: acb-win-x64
           path: acb
